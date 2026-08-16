@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Naver Map SDK 전용 저장소 — mavenCentral에는 없다.
+        // FAIL_ON_PROJECT_REPOS 모드라 모듈 build.gradle이 아닌 여기에만 선언할 수 있다.
+        maven { url = uri("https://repository.map.naver.com/archive/maven") }
+    }
+}
+
+rootProject.name = "MapTest"
+include ':app'

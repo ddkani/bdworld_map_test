@@ -1,0 +1,63 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+// NCP 키는 VCS에 커밋되지 않는 local.properties에서 읽어 BuildConfig로 주입한다.
+// (키 실값이 소스/git 이력에 남지 않게 하는 bdworld-android-map-refactor 검증 패턴)
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    // namespace(코드 패키지, R/BuildConfig 생성 위치)와 applicationId(설치 식별자)는 서로 독립이다.
+    namespace 'com.example.map_test'
+    compileSdk 35
+
+    defaultConfig {
+        // NCP 키가 네이버 콘솔에 이 패키지명으로 등록되어 있다.
+        // 다른 값으로 바꾸면 지도 인증(401)이 실패한다 — namespace와 다른 것이 의도.
+        applicationId "com.example.myapplication"
+        minSdk 28
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // local.properties의 NCP_KEY_ID → BuildConfig.NCP_KEY_ID
+        // (키가 없으면 빈 문자열로 빌드되고, 런타임 인증 실패 리스너 로그로 감지된다)
+        buildConfigField "String", "NCP_KEY_ID", "\"${localProps.getProperty('NCP_KEY_ID', '')}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    // AGP 8.x는 BuildConfig 생성이 기본 비활성 — buildConfigField 사용 시 명시적으로 켜야 한다.
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    // Naver Map SDK — settings.gradle의 네이버 전용 maven 저장소에서 받는다.
+    implementation libs.naver.map.sdk
+    // SDK의 FusedLocationSource(현재 위치 추적)가 요구하는 Play services 위치 API
+    implementation libs.play.services.location
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

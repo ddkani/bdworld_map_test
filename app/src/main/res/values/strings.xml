@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">MapTest</string>
+    <string name="move_camera">남산으로 카메라 이동</string>
+    <string name="add_marker">남산 마커 생성</string>
+    <string name="remove_marker">남산 마커 제거</string>
+    <string name="my_location">내 위치로 이동</string>
+    <string name="location_waiting">현재 위치 확인 중…</string>
+    <string name="location_prefix">현재 위치: %1$s</string>
+    <string name="location_failed">위치의 시/군 확인 실패</string>
+</resources>

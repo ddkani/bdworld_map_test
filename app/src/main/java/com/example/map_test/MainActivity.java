@@ -32,11 +32,19 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Naver Map SDK 스모크 테스트.
- * - 지도 표시 + 서울시청 고정 마커 (guide-ko/1.html, 2-1.html)
- * - 카메라 이동 버튼 (guide-ko/3-2.html)
- * - 남산 마커 생성/제거 버튼 — 오버레이 부착·해제 규약 데모 (guide-ko/5-1.html, 5-2.html)
- * - 현재 위치 추적 + 역지오코딩으로 시/군 표시 (guide-ko/4-2.html + Android Geocoder)
+ * Naver Map SDK 스모크 테스트. 각 기능이 따르는 공식 가이드 페이지:
+ * - 지도 표시 + 서울시청 고정 마커(캡션)
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/1.html?q= (시작하기)
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/2-1.html?q= (지도 객체)
+ * - 카메라 이동 버튼
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/3-2.html?q= (카메라 이동)
+ * - 남산 마커 생성/제거 버튼 — 오버레이 부착·해제 규약 데모
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/5-1.html?q= (오버레이 공통)
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/5-2.html?q= (마커)
+ * - 현재 위치 추적(NoFollow/Follow) + 역지오코딩으로 시/군 표시 (Android Geocoder)
+ *   https://navermaps.github.io/android-map-sdk/guide-ko/4-2.html?q= (위치)
+ *
+ * 같은 페이지의 로컬 미러: docs/sdk-guide/guide-ko/ (오프라인 열람용)
  *
  * BuildConfig/R은 namespace(com.example.map_test)에 생성되므로 import 없이 바로 쓴다.
  * applicationId(com.example.myapplication)와 다른 것은 의도 — app/build.gradle 참고.
